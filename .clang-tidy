@@ -1,0 +1,77 @@
+---
+Checks: >
+  -*,
+  clang-diagnostic-*,
+  clang-analyzer-*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-exception-escape,
+  cert-*,
+  -cert-dcl50-cpp,
+  -cert-err58-cpp,
+  -cert-err60-cpp,
+  -cert-oop*,
+  misc-*,
+  -misc-unused-parameters,
+  -misc-use-anonymous-namespace,
+  -misc-definitions-in-headers,
+  portability-*,
+  -portability-simd-intrinsics,
+  readability-identifier-naming,
+  readability-magic-numbers,
+  readability-braces-around-statements,
+  readability-function-cognitive-complexity,
+  readability-implicit-bool-conversion
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '^(include|plat|drivers)/'
+
+CheckOptions:
+  # Naming rules for pure C
+  - key: readability-identifier-naming.MacroDefinitionCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.FunctionCase
+    value: lower_case
+  - key: readability-identifier-naming.VariableCase
+    value: lower_case
+  - key: readability-identifier-naming.StructCase
+    value: lower_case
+  - key: readability-identifier-naming.EnumCase
+    value: lower_case
+
+  # Constants and enum constants prefixed with K_
+  - key: readability-identifier-naming.EnumConstantCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.EnumConstantPrefix
+    value: K_
+  - key: readability-identifier-naming.ConstantCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.ConstantPrefix
+    value: K_
+  - key: readability-identifier-naming.GlobalConstantCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.GlobalConstantPrefix
+    value: K_
+  - key: readability-identifier-naming.StaticConstantCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.StaticConstantPrefix
+    value: K_
+  - key: readability-identifier-naming.TypedefCase
+    value: lower_case
+  - key: readability-identifier-naming.TypedefSuffix
+    value: _t
+
+  # Pointers prefixed with p_
+  - key: readability-identifier-naming.PointerPrefix
+    value: p_
+  - key: readability-identifier-naming.GlobalPointerPrefix
+    value: p_
+  - key: readability-identifier-naming.LocalPointerPrefix
+    value: p_
+
+  # MISRA-like tuning
+  - key: readability-magic-numbers.IgnoreEnums
+    value: 'true'
+  - key: readability-function-cognitive-complexity.IgnoreMacros
+    value: 'true'
+...
