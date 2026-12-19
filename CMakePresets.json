@@ -1,0 +1,34 @@
+{
+        "version": 6,
+        "configurePresets": [
+                {
+                        "name": "aarch64",
+                        "displayName": "Armv8-A (aarch64)",
+                        "generator": "Ninja",
+                        "binaryDir": "${sourceDir}/build/aarch64",
+                        "toolchainFile": "${sourceDir}/cmake/toolchains/aarch64.cmake",
+                        "cacheVariables": {
+                                "SMK_DEBUG": "ON"
+                        }
+                },
+                {
+                        "name": "aarch64-release",
+                        "displayName": "Armv8-A (Release)",
+                        "inherits": "aarch64",
+                        "binaryDir": "${sourceDir}/build/aarch64-release",
+                        "cacheVariables": {
+                                "SMK_DEBUG": "OFF"
+                        }
+                }
+        ],
+        "buildPresets": [
+                {
+                        "name": "aarch64",
+                        "configurePreset": "aarch64"
+                },
+                {
+                        "name": "aarch64-release",
+                        "configurePreset": "aarch64-release"
+                }
+        ]
+}
