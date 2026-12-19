@@ -1,0 +1,24 @@
+---
+Language: Cpp
+BasedOnStyle: Mozilla
+IndentWidth: 8
+BreakBeforeBraces: Allman
+PointerAlignment: Left
+ColumnLimit: 80
+UseTab: ForIndentation
+SpaceBeforeParens: ControlStatements
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortFunctionsOnASingleLine: None
+SortIncludes: CaseInsensitive
+BreakConstructorInitializers: AfterColon
+AlignTrailingComments: true
+NamespaceIndentation: None
+AccessModifierOffset: -2
+ReferenceAlignment: Pointer
+BreakBeforeBinaryOperators: NonAssignment
+BinPackParameters: false
+AlignConsecutiveDeclarations: None
+SpacesInAngles: Never
+MaxEmptyLinesToKeep: 1
+InsertTrailingCommas: Wrapped
+...
