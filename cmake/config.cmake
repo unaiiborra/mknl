@@ -52,17 +52,20 @@ target_compile_options(smk_runtime INTERFACE
         $<$<BOOL:${SMK_IS_BAREMETAL}>:-fno-exceptions>
         $<$<BOOL:${SMK_IS_BAREMETAL}>:-fno-common>
 )
-target_link_options(smk_runtime INTERFACE
-        $<$<BOOL:${SMK_IS_BAREMETAL}>:-nostdlib>
+
+# Linker sections
+add_library(smk_sections INTERFACE)
+target_compile_options(smk_sections INTERFACE
+        -ffunction-sections
+        -fdata-sections
 )
 
 # Deterministic object output
 add_library(smk_deterministic_build INTERFACE)
 target_compile_options(smk_deterministic_build INTERFACE
         -fdebug-prefix-map=${SMK_SOURCE_ROOT}=.
-)
-target_link_options(smk_deterministic_build INTERFACE
-        -Wl,--gc-sections
+        -ffunction-sections
+        -fdata-sections
 )
 
 # Common configuration for the kernel code
@@ -73,5 +76,6 @@ target_link_libraries(smk_kernel_config INTERFACE
         smk_optimizations
         smk_warnings
         smk_runtime
+        smk_sections
         smk_deterministic_build
 )
