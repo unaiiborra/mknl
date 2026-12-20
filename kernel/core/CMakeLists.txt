@@ -7,7 +7,7 @@ target_include_directories(smk_core
 )
 
 target_link_libraries(smk_core
- PRIVATE	smk_config
+ PRIVATE	smk_kernel_config
 )
 
 # Add pure C sources here as they are introduced (no MMIO or ISA headers)

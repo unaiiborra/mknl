@@ -10,6 +10,13 @@ if(NOT DEFINED SMK_IS_BAREMETAL)
     set(SMK_IS_BAREMETAL ON)
 endif()
 
+# Defines
+add_library(smk_defines INTERFACE)
+target_compile_definitions(smk_defines INTERFACE
+    $<$<NOT:$<BOOL:${SMK_DEBUG}>>:NDEBUG=1>
+    $<$<BOOL:${SMK_DEBUG}>:DEBUG=1>
+)
+
 # C11 standard (no GNU extensions)
 add_library(smk_c_standard INTERFACE)
 target_compile_features(smk_c_standard INTERFACE c_std_11)
@@ -61,6 +68,7 @@ target_link_options(smk_deterministic_build INTERFACE
 # Common configuration for the kernel code
 add_library(smk_kernel_config INTERFACE)
 target_link_libraries(smk_kernel_config INTERFACE
+        smk_defines
         smk_c_standard
         smk_optimizations
         smk_warnings
