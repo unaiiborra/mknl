@@ -30,6 +30,7 @@ target_compile_options(smk_optimizations INTERFACE
         $<$<NOT:$<BOOL:${SMK_DEBUG}>>:-O2>
         $<$<BOOL:${SMK_DEBUG}>:-O0>
         $<$<BOOL:${SMK_DEBUG}>:-g3>
+        $<$<BOOL:${SMK_DEBUG}>:-gdwarf-4>
 )
 
 # Warnings
